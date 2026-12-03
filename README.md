@@ -65,7 +65,7 @@ The built simulation environment is as follows.
 <img src="./images/network-overview.png" title="./images/network-overview.png" width=800px></img>
 
 The eBPF/XDP UPF used is as follows.
-- eBPF/XDP UPF - OAI-CN5G-UPF v2.2.1 (2026.11.27) - https://github.com/openairinterface/oai-cn5g-upf
+- eBPF/XDP UPF - OAI-CN5G-UPF v2.2.1 (2026.12.01) - https://github.com/openairinterface/oai-cn5g-upf
 
 Each VMs are as follows.  
 | VM | SW & Role | IP address | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
@@ -111,6 +111,7 @@ I simply confirmed the operation of the following versions.
   
 | Version | Commit | Date |
 | --- | --- | --- |
+| 2.2.1+ | `617264e3213a8ca1659fd1fb059fad0fb58c1c19` | 2026.12.01 |
 | 2.2.1+ | `974452087bd9878b4c9df43cd08bcaf83f21ae59` | 2026.11.27 |
 | 2.2.1+ | `7a028b7bef5a8d7a96e0f4b9d7d2fe6e9db726a0` | 2026.10.07 |
 | 2.2.1+ | `3ceb6942452a985af47e39007ebf82fb601fb9e0` | 2026.10.02 |
@@ -131,7 +132,7 @@ I simply confirmed the operation of the following versions.
 
 | Repository / Branch | Commit & Date | Title |
 | --- | --- | --- |
-| oai-cn5g-upf / feature-framed-routing | `974452087bd9878b4c9df43cd08bcaf83f21ae59`<br>2026.11.27 | [feat(framed-routing): add Framed Routing support (TS 29.244 §8.2.109)](https://github.com/openairinterface/oai-cn5g-upf/commit/974452087bd9878b4c9df43cd08bcaf83f21ae59) |
+| oai-cn5g-upf / develop | `617264e3213a8ca1659fd1fb059fad0fb58c1c19`<br>2026.12.01 | [Merge pull request #23 from openairinterface/feature-framed-routing](https://github.com/openairinterface/oai-cn5g-upf/commit/617264e3213a8ca1659fd1fb059fad0fb58c1c19) |
 | common-build / develop | `4b6721fefdd6805855ea66e4435fa248f0426051`<br>2026.11.23 | [Merge pull request #6 from openairinterface/nghttp2_v1.68.1](https://github.com/openairinterface/oai-cn5g-common-build/commit/4b6721fefdd6805855ea66e4435fa248f0426051) |
 | common-src / develop | `d8753e13d99eace2f6fcf789fe77832aecbdf14f`<br>2026.11.24 | [Merge pull request #25 from openairinterface/fix-47-5gstmsi-oob-read](https://github.com/openairinterface/oai-cn5g-common-src/commit/d8753e13d99eace2f6fcf789fe77832aecbdf14f) |
 
@@ -181,8 +182,8 @@ Finally, get the patch to use the PFCP request source port to the same local por
 # cd ~
 # git clone https://github.com/openairinterface/oai-cn5g-upf
 # cd oai-cn5g-upf
-# git checkout feature-framed-routing
-# git reset --hard 974452087bd9878b4c9df43cd08bcaf83f21ae59
+# git checkout develop
+# git reset --hard 617264e3213a8ca1659fd1fb059fad0fb58c1c19
 # git submodule update --init --recursive
 # cd ~/oai-cn5g-upf/build/common-build
 # git checkout develop
@@ -454,339 +455,339 @@ Then run UPF.
 
 Trying to read .yaml configuration file: config.yaml
 LTTNG Tracing disabled at build-time!
-[2026-11-29 21:42:00.451] [upf_app] [start] ==============================================================================
-[2026-11-29 21:42:00.451] [upf_app] [start]                      5G User Plane Function (UPF)
-[2026-11-29 21:42:00.451] [upf_app] [start]                         OpenAirInterface
-[2026-11-29 21:42:00.451] [upf_app] [start]                       3GPP Rel-17 Compliant
-[2026-11-29 21:42:00.451] [upf_app] [start] ==============================================================================
-[2026-11-29 21:42:00.451] [upf_app] [start] 
-[2026-11-29 21:42:00.451] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
-[2026-11-29 21:42:00.451] [upf_app] [start] │                           VERSION INFORMATION                               │
-[2026-11-29 21:42:00.451] [upf_app] [start] ├──────────────────────────────┬──────────────────────────────────────────────┤
-[2026-11-29 21:42:00.451] [upf_app] [start] │ Git Branch                   │ feature-framed-routing                       │
-[2026-11-29 21:42:00.451] [upf_app] [start] │ Git Commit Hash              │ 9744520                                      │
-[2026-11-29 21:42:00.451] [upf_app] [start] │ Git Commit Date              │ Fri Nov 27 11:20:57 2026 +0100               │
-[2026-11-29 21:42:00.451] [upf_app] [start] │ Build Time                   │ 2026-11-29 09:32:11                          │
-[2026-11-29 21:42:00.451] [upf_app] [start] │ 3GPP Release                 │ Rel-17                                       │
-[2026-11-29 21:42:00.451] [upf_app] [start] ├──────────────────────────────┼──────────────────────────────────────────────┤
-[2026-11-29 21:42:00.451] [upf_app] [start] │ Kernel Version               │ 6.8.0-151-generic                            │
-[2026-11-29 21:42:00.451] [upf_app] [start] │ libbpf Version               │ 1.5                                          │
-[2026-11-29 21:42:00.451] [upf_app] [start] │ Compiler                     │ GCC 13.3.0                                   │
-[2026-11-29 21:42:00.451] [upf_app] [start] │ Architecture                 │ x86_64                                       │
-[2026-11-29 21:42:00.451] [upf_app] [start] │ System Uptime                │ 0d 1h 0m                                     │
-[2026-11-29 21:42:00.451] [upf_app] [start] │ UPF Process Uptime           │ 0d 0h 0m                                     │
-[2026-11-29 21:42:00.451] [upf_app] [start] ├──────────────────────────────┼──────────────────────────────────────────────┤
-[2026-11-29 21:42:00.451] [upf_app] [start] │ Bug Reports                  │ openaircn-user@lists.eurecom.fr              │
-[2026-11-29 21:42:00.451] [upf_app] [start] └──────────────────────────────┴──────────────────────────────────────────────┘
-[2026-11-29 21:42:00.451] [upf_app] [start] 
-[2026-11-29 21:42:00.451] [upf_app] [start] Options parsed
-[2026-11-29 21:42:00.451] [config ] [info] Reading NF configuration from config.yaml
-[2026-11-29 21:42:00.455] [config ] [debug] Validating configuration of log_level
-[2026-11-29 21:42:00.457] [config ] [info] Validating UPF datapath configuration...
-[2026-11-29 21:42:00.457] [config ] [info] Estimated BPF map memory usage: 0 MB
-[2026-11-29 21:42:00.457] [config ] [info] UPF configuration validation successful
-[2026-11-29 21:42:00.458] [config ] [info] Datapath configuration transferred: max_pdu_sessions=100, max_upf_interfaces=4, max_arp_entries=256, n3_rx_threads=1, dl_rx_queues=1, qos_burst_ms=400, qos_shape_ms=0, qos_shape_ul_ms=0
-[2026-11-29 21:42:00.458] [config ] [info] ==== OPENAIRINTERFACE upf vBranch: feature-framed-routing Abrev. Hash: 9744520 Date: Fri Nov 27 11:20:57 2026 +0100 ====
-[2026-11-29 21:42:00.458] [config ] [info] Basic Configuration:
-[2026-11-29 21:42:00.458] [config ] [info]   - log_level..................................: info
-[2026-11-29 21:42:00.458] [config ] [info]   - register_nf................................: No
-[2026-11-29 21:42:00.458] [config ] [info]   - http_version...............................: 2
-[2026-11-29 21:42:00.458] [config ] [info]   TLS:
-[2026-11-29 21:42:00.458] [config ] [info]     - Enable TLS.................................: No
-[2026-11-29 21:42:00.458] [config ] [info]   - HTTP Request Timeout.......................: 3000 (ms)
-[2026-11-29 21:42:00.458] [config ] [info] UPF Configuration:
-[2026-11-29 21:42:00.458] [config ] [info]   - host.......................................: 192.168.14.151
-[2026-11-29 21:42:00.458] [config ] [info]   - SBI
-[2026-11-29 21:42:00.458] [config ] [info]     + URL......................................: 192.168.14.151:8080
-[2026-11-29 21:42:00.458] [config ] [info]     + API Version..............................: v1
-[2026-11-29 21:42:00.458] [config ] [info]     + IPv4 Address ............................: 192.168.14.151
-[2026-11-29 21:42:00.458] [config ] [info]   - N3:
-[2026-11-29 21:42:00.458] [config ] [info]     + Port.....................................: 2152
-[2026-11-29 21:42:00.458] [config ] [info]     + IPv4 Address ............................: 192.168.13.151
-[2026-11-29 21:42:00.458] [config ] [info]     + MTU......................................: 1500
-[2026-11-29 21:42:00.458] [config ] [info]     + Interface name: .........................: ens20
-[2026-11-29 21:42:00.458] [config ] [info]     + Network Instance.........................: internet
-[2026-11-29 21:42:00.458] [config ] [info]   - N4:
-[2026-11-29 21:42:00.458] [config ] [info]     + Port.....................................: 8805
-[2026-11-29 21:42:00.458] [config ] [info]     + IPv4 Address ............................: 192.168.14.151
-[2026-11-29 21:42:00.458] [config ] [info]     + MTU......................................: 1500
-[2026-11-29 21:42:00.458] [config ] [info]     + Interface name: .........................: ens21
-[2026-11-29 21:42:00.458] [config ] [info]   - N6:
-[2026-11-29 21:42:00.458] [config ] [info]     + Port.....................................: 2152
-[2026-11-29 21:42:00.458] [config ] [info]     + IPv4 Address ............................: 192.168.16.151
-[2026-11-29 21:42:00.458] [config ] [info]     + MTU......................................: 1500
-[2026-11-29 21:42:00.458] [config ] [info]     + Interface name: .........................: ens22
-[2026-11-29 21:42:00.458] [config ] [info]     + Network Instance.........................: internet
-[2026-11-29 21:42:00.458] [config ] [info]   - Instance ID................................: 0
-[2026-11-29 21:42:00.458] [config ] [info]   - Remote N6 Gateway..........................: 192.168.16.152
-[2026-11-29 21:42:00.458] [config ] [info]   - Support Features:
-[2026-11-29 21:42:00.458] [config ] [info]     + Enable BPF Datapath......................: Yes
-[2026-11-29 21:42:00.458] [config ] [info]     + Enable QoS Enforcement  (QER)............: Yes
-[2026-11-29 21:42:00.458] [config ] [info]     + Enable Usage Reporting  (URR)............: No
-[2026-11-29 21:42:00.458] [config ] [info]     + Enable Buffering Action (BAR)............: No
-[2026-11-29 21:42:00.458] [config ] [info]     + Enable Multi Access     (MAR)............: No
-[2026-11-29 21:42:00.458] [config ] [info]     + Enable SNAT..............................: No
-[2026-11-29 21:42:00.458] [config ] [info]     + Enable Framed Routing....................: No
-[2026-11-29 21:42:00.458] [config ] [info]     + Enable Ethernet PDU Sessions.............: No
-[2026-11-29 21:42:00.458] [config ] [info]   + upf_info:
-[2026-11-29 21:42:00.458] [config ] [info]     - snssai_upf_info_item:
-[2026-11-29 21:42:00.458] [config ] [info]       + snssai:
-[2026-11-29 21:42:00.458] [config ] [info]         - sst..................................: 1
-[2026-11-29 21:42:00.458] [config ] [info]         - sd...................................: FFFFFF
-[2026-11-29 21:42:00.458] [config ] [info]       + dnns:
-[2026-11-29 21:42:00.458] [config ] [info]         - dnn..................................: internet
-[2026-11-29 21:42:00.458] [config ] [info] Peer NF Configuration:
-[2026-11-29 21:42:00.458] [config ] [info]   NRF:
-[2026-11-29 21:42:00.458] [config ] [info]     - host.....................................: 192.168.14.111
-[2026-11-29 21:42:00.458] [config ] [info]     - SBI
-[2026-11-29 21:42:00.458] [config ] [info]       + URL....................................: 192.168.14.111:8080
-[2026-11-29 21:42:00.458] [config ] [info]       + API Version............................: v1
-[2026-11-29 21:42:00.458] [config ] [info]   SMF:
-[2026-11-29 21:42:00.458] [config ] [info]     - host.....................................: 192.168.14.111
-[2026-11-29 21:42:00.458] [config ] [info]     - SBI
-[2026-11-29 21:42:00.458] [config ] [info]       + URL....................................: 192.168.14.111:8080
-[2026-11-29 21:42:00.458] [config ] [info]       + API Version............................: v1
-[2026-11-29 21:42:00.458] [config ] [info] DNNs:
-[2026-11-29 21:42:00.458] [config ] [info] - DNN:
-[2026-11-29 21:42:00.458] [config ] [info]     + DNN......................................: internet
-[2026-11-29 21:42:00.458] [config ] [info]     + PDU session type.........................: IPV4
-[2026-11-29 21:42:00.458] [config ] [info]     + IPv4 subnet..............................: 10.45.0.0/16
-[2026-11-29 21:42:00.458] [config ] [info]     + DNS Settings:
-[2026-11-29 21:42:00.458] [config ] [info]       - primary_dns_ipv4.......................: 8.8.8.8
-[2026-11-29 21:42:00.458] [config ] [info]       - secondary_dns_ipv4.....................: 1.1.1.1
-[2026-11-29 21:42:00.458] [upf_app] [info] HTTP Client successfully initiated on interface ens21 with timeout 3000 ms, HTTP version 2
-[2026-11-29 21:42:00.458] [common] [start] Starting...
-[2026-11-29 21:42:00.458] [common] [start] Started
-[2026-11-29 21:42:00.458] [asc_cmd] [start] Starting...
-[2026-11-29 21:42:00.458] [common] [info] Starting timer_manager_task
-[2026-11-29 21:42:00.459] [asc_cmd] [start] Started
-[2026-11-29 21:42:00.459] [upf_app] [start] UPF initialization started
-[2026-11-29 21:42:00.461] [pfcp   ] [info] pfcp_l4_stack created listening to 192.168.14.151:8805
-[2026-11-29 21:42:00.461] [udp    ] [info] udp_server on port 8805: 1 receive thread(s), 1 socket(s)
-[2026-11-29 21:42:00.461] [udp    ] [info] udp_server on port 0: 1 receive thread(s), 1 socket(s)
-[2026-11-29 21:42:00.461] [upf_n4 ] [start] Starting...
-[2026-11-29 21:42:00.462] [upf_n4 ] [start] Started
-[2026-11-29 21:42:00.462] [upf_app] [info] GTP interface: ens20
-[2026-11-29 21:42:00.462] [upf_app] [info] Non-GTP interface: ens22
-[2026-11-29 21:42:00.462] [upf_app] [info] Setting up User Plane Component
-[2026-11-29 21:42:00.462] [upf_app] [info] UPF_XDPProgram initialized
-[2026-11-29 21:42:00.462] [upf_app] [info] PDU Session type: IP
-[2026-11-29 21:42:00.462] [upf_app] [info] 
-[2026-11-29 21:42:00.462] [upf_app] [info]  Interface attachment (XDP hook)
-[2026-11-29 21:42:00.462] [upf_app] [info]   ├─ N3EntryProgram:            created  (iface=ens20, dir=UL, XDP)
-[2026-11-29 21:42:00.462] [upf_app] [info]   └─ N6EntryProgram:            created  (iface=ens22, dir=DL, XDP)
-[2026-11-29 21:42:00.462] [upf_app] [info] 
-[2026-11-29 21:42:00.462] [upf_app] [info]  Tail-call pipeline (shared prog_array)
-[2026-11-29 21:42:00.462] [upf_app] [info]   ├─ SessionLookupIPProgram:    created  (session-lkp, XDP, slot=0)
-[2026-11-29 21:42:00.462] [upf_app] [info]   ├─ PdrMatchProgram:           created  (rule-match,  XDP, slot=2)
-[2026-11-29 21:42:00.462] [upf_app] [info]   ├─ FARProgram:                created  (rule-apply,  XDP, slot=3)
-[2026-11-29 21:42:00.462] [upf_app] [info]   └─ QERProgram:                created  (rule-apply,  XDP, slot=4)
-[2026-11-29 21:42:00.462] [upf_app] [info]       └─ QERTCProgram:          created  (qos-enforce, TC,  per-session)
-[2026-11-29 21:42:00.462] [upf_app] [info] 
-[2026-11-29 21:42:00.476] [upf_app] [info] [N6EntryProgram] XDP 'xdp_n6_entry' attached to ens22 (ifindex=6, mode=native (driver mode))
-[2026-11-29 21:42:00.483] [upf_app] [info] 
-[2026-11-29 21:42:00.483] [upf_app] [info]  Interface attachment (XDP hook)
-[2026-11-29 21:42:00.483] [upf_app] [info]   ├─ N3EntryProgram:              loaded ✓  (3 maps, iface=ens20)
-[2026-11-29 21:42:00.483] [upf_app] [info]   └─ N6EntryProgram:              loaded ✓  (3 maps, iface=ens22)
-[2026-11-29 21:42:00.483] [upf_app] [info] 
-[2026-11-29 21:42:00.483] [upf_app] [info]  Tail-call pipeline (shared prog_array)
-[2026-11-29 21:42:00.483] [upf_app] [info]   ├─ SessionLookupIPProgram:      loaded ✓  (5 maps)
-[2026-11-29 21:42:00.483] [upf_app] [info]   ├─ PdrMatchProgram:             loaded ✓  (5 maps)
-[2026-11-29 21:42:00.483] [upf_app] [info]   ├─ FARProgram:                  loaded ✓  (8 maps)
-[2026-11-29 21:42:00.483] [upf_app] [info]   └─ QERProgram:                  loaded ✓  (3 maps)
-[2026-11-29 21:42:00.483] [upf_app] [info]       └─ QERTCProgram:            loaded ✓  (TC-BPF, per-session)
-[2026-11-29 21:42:00.483] [upf_app] [info] 
-[2026-11-29 21:42:00.483] [upf_app] [info] UPF_XDPProgram: all programs loaded
-[2026-11-29 21:42:00.483] [upf_app] [info] UPF_XDPProgram: Maps initialization completed
-[2026-11-29 21:42:00.483] [upf_app] [info] UPF_XDPProgram: attaching IP PDU primary (n3_entry)
-[2026-11-29 21:42:00.488] [upf_app] [info] [N3EntryProgram] XDP 'xdp_n3_entry' attached to ens20 (ifindex=4, mode=native (driver mode))
-[2026-11-29 21:42:00.488] [upf_app] [info] redirect_interfaces_map populated: DOWNLINK[0]=ifindex(ens20)=4  UPLINK[1]=ifindex(ens22)=6
-[2026-11-29 21:42:00.488] [upf_app] [info] UPF_XDPProgram::Setup complete
-[2026-11-29 21:42:00.488] [upf_app] [info] Session Manager initialized
-[2026-11-29 21:42:00.488] [upf_app] [info] 
-[2026-11-29 21:42:00.488] [upf_app] [info]  Data Plane setup complete
-[2026-11-29 21:42:00.488] [upf_app] [info]   ├─ PDU Session Type  :  IP
-[2026-11-29 21:42:00.488] [upf_app] [info]   ├─ QoS Enforcement   :  ✓ on
-[2026-11-29 21:42:00.488] [upf_app] [info]   ├─ URR Reporting     :  ✗ off
-[2026-11-29 21:42:00.488] [upf_app] [info]   ├─ BAR Buffering     :  ✗ off
-[2026-11-29 21:42:00.488] [upf_app] [info]   ├─ MAR Steering      :  ✗ off
-[2026-11-29 21:42:00.488] [upf_app] [info]   ├─ Framed Routing    :  ✗ off
-[2026-11-29 21:42:00.488] [upf_app] [info]   └─ Pipeline slots    :  4
-[2026-11-29 21:42:00.488] [upf_app] [info] 
-[2026-11-29 21:42:00.488] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
-[2026-11-29 21:42:00.488] [upf_app] [start] │                    Data-Path CONFIGURATION SUMMARY                          │
-[2026-11-29 21:42:00.488] [upf_app] [start] └─────────────────────────────────────────────────────────────────────────────┘
-[2026-11-29 21:42:00.488] [upf_app] [start] 
-[2026-11-29 21:42:00.488] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
-[2026-11-29 21:42:00.488] [upf_app] [start] │                      NETWORK INTERFACE CONFIGURATION                        │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├──────────────────┬──────────────────────┬───────────────────┬───────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ 3GPP Ref Point   │ Interface            │ IP Address        │ ifindex       │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├──────────────────┼──────────────────────┼───────────────────┼───────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ N3 (GTP-U)       │ ens20                │ 192.168.13.151    │ 4             │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ N4 (PFCP)        │ ens21                │ 192.168.14.151    │ 5             │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ N6 (Data Network)│ ens22                │ 192.168.16.151    │ 6             │
-[2026-11-29 21:42:00.488] [upf_app] [start] └──────────────────┴──────────────────────┴───────────────────┴───────────────┘
-[2026-11-29 21:42:00.488] [upf_app] [start] 
-[2026-11-29 21:42:00.488] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
-[2026-11-29 21:42:00.488] [upf_app] [start] │                         FEATURE CONFIGURATION                               │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├──────────────────────────────────────┬──────────────────────────────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ Feature                              │ Status                               │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├──────────────────────────────────────┼──────────────────────────────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ eBPF/XDP Data Plane                  │ ✓ Enabled                            │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ QoS Enforcement (TC-BPF)             │ ✓ Enabled                            │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ Framed Routing                       │ ✗ Disabled                           │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ Usage Reporting (URR)                │ ✗ Disabled                           │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ Packet Buffering (BAR)               │ ✗ Disabled                           │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ Multi-Access Steering (MAR)          │ ✗ Disabled                           │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ Ethernet PDU Sessions                │ ✗ Disabled                           │
-[2026-11-29 21:42:00.488] [upf_app] [start] └──────────────────────────────────────┴──────────────────────────────────────┘
-[2026-11-29 21:42:00.488] [upf_app] [start] 
-[2026-11-29 21:42:00.488] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
-[2026-11-29 21:42:00.488] [upf_app] [start] │                       BPF MAP CAPACITY CONFIGURATION                        │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├──────────────────────────────────────┬──────────────────────────────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ Map Name                             │ Max Entries                          │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├──────────────────────────────────────┼──────────────────────────────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ session_by_ue_ip_map                 │ 100                                  │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ session_rules_enabled_map            │ 100                                  │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ pdrs_per_session_map                 │ 8                                    │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ rules_match_pdr_map                  │ 800                                  │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ sdf_filters_map                      │ 800                                  │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ upf_interface_map                    │ 4                                    │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ redirect_interfaces_map              │ 2                                    │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ arp_table_map                        │ 256                                  │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ egress_ifindex                       │ 4                                    │
-[2026-11-29 21:42:00.488] [upf_app] [start] └──────────────────────────────────────┴──────────────────────────────────────┘
-[2026-11-29 21:42:00.488] [upf_app] [start] 
-[2026-11-29 21:42:00.488] [upf_app] [start] ┌──────────────────────────────────────┬────────────┬────────────┬────────────┐
-[2026-11-29 21:42:00.488] [upf_app] [start] │ Program                              │ Dispatch   │ Slot       │ Status     │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├──────────────────────────────────────┴────────────┴────────────┴────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │        PDU Session : IP            N3 = ens20            N6 = ens22         │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├──────────────────────────────────────┬────────────┬────────────┬────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ N3EntryProgram                       │ XDP hook   │ -          │ ✓ loaded   │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ N6EntryProgram                       │ XDP hook   │ -          │ ✓ loaded   │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├─────────────────────────────────────────────────────────────────────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │        Tail-call pipeline  (shared prog_array, XDP driver context)          │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├──────────────────────────────────────┬────────────┬────────────┬────────────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ SessionLookupIPProgram               │ tail-call  │ 0          │ ✓ loaded   │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ PdrMatchProgram                      │ tail-call  │ 2          │ ✓ loaded   │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ FARProgram                           │ tail-call  │ 3          │ ✓ loaded   │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ QERProgram                           │ tail-call  │ 4          │ ✓ loaded   │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ QERTCProgram                         │ TC hook    │ TC         │ ✓ loaded   │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ URRProgram                           │ tail-call  │ 5          │ — skipped  │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ BARProgram                           │ tail-call  │ 6          │ — skipped  │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ MARProgram                           │ tail-call  │ 7          │ — skipped  │
-[2026-11-29 21:42:00.488] [upf_app] [start] └──────────────────────────────────────┴────────────┴────────────┴────────────┘
-[2026-11-29 21:42:00.488] [upf_app] [start] 
-[2026-11-29 21:42:00.488] [upf_app] [start] ┌───────────────────────────┬────┬────┬────┬────┬────┬────┬────┐
-[2026-11-29 21:42:00.488] [upf_app] [start] │ BPF Map                   │ N3 │ N6 │SLk │PDR │FAR │QER │QTC │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├───────────────────────────┴────┴────┴────┴────┴────┴────┴────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │  shared infrastructure                                       │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├───────────────────────────┬────┬────┬────┬────┬────┬────┬────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ tail_call_progs_map       │ ✓  │ ✓  │ ✓  │    │    │    │    │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ packet_context_map        │ ✓  │ ✓  │ ✓  │ ✓  │ ✓  │ ✓  │    │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ mc_stats_map              │ ✓  │ ✓  │ ✓  │ ✓  │ ✓  │ ✓  │    │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├───────────────────────────┴────┴────┴────┴────┴────┴────┴────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │  session / pipeline                                          │
-[2026-11-29 21:42:00.488] [upf_app] [start] ├───────────────────────────┬────┬────┬────┬────┬────┬────┬────┤
-[2026-11-29 21:42:00.488] [upf_app] [start] │ session_by_ue_ip_map      │    │    │ ✓  │    │    │    │    │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ session_rules_enabled_map │    │    │ ✓  │    │    │    │    │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ pdrs_per_session_map      │    │    │    │ ✓  │    │    │    │
-[2026-11-29 21:42:00.488] [upf_app] [start] │ sdf_filters_map           │    │    │    │ ✓  │    │    │    │
-[2026-11-29 21:42:00.489] [upf_app] [start] │ rules_match_pdr_map       │    │    │    │    │ ✓  │ ✓  │    │
-[2026-11-29 21:42:00.489] [upf_app] [start] ├───────────────────────────┴────┴────┴────┴────┴────┴────┴────┤
-[2026-11-29 21:42:00.489] [upf_app] [start] │  interface / ARP                                             │
-[2026-11-29 21:42:00.489] [upf_app] [start] ├───────────────────────────┬────┬────┬────┬────┬────┬────┬────┤
-[2026-11-29 21:42:00.489] [upf_app] [start] │ upf_interface_map         │    │    │    │    │ ✓  │    │    │
-[2026-11-29 21:42:00.489] [upf_app] [start] │ redirect_interfaces_map   │    │    │    │    │ ✓  │    │    │
-[2026-11-29 21:42:00.489] [upf_app] [start] │ arp_table_map             │    │    │    │    │ ✓  │    │    │
-[2026-11-29 21:42:00.489] [upf_app] [start] │ egress_ifindex            │    │    │    │    │    │    │ ✓  │
-[2026-11-29 21:42:00.489] [upf_app] [start] └───────────────────────────┴────┴────┴────┴────┴────┴────┴────┘
-[2026-11-29 21:42:00.489] [upf_app] [start] 
-[2026-11-29 21:42:00.489] [upf_app] [start] 
-[2026-11-29 21:42:00.489] [upf_app] [start]                                    OnNewPacket ●
-[2026-11-29 21:42:00.489] [upf_app] [start]                                          │
-[2026-11-29 21:42:00.489] [upf_app] [start]                                          ▼
-[2026-11-29 21:42:00.489] [upf_app] [start]   ┌─────────────────────────────────────────────────────────────────────────────┐
-[2026-11-29 21:42:00.489] [upf_app] [start]   │ N3EntryProgram  (GTP-U → DN)                             [entry-point  XDP] │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │ N6EntryProgram  (DN → GTP-U)                             [entry-point  XDP] │
-[2026-11-29 21:42:00.489] [upf_app] [start]   ├─────────────────────────────────────────────────────────────────────────────┤
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  Parse direction (GTP-U / UDP)                                              │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  Session lookup (TEID / UE-IP)  ◄──── [session_by_ue_ip_map]                │
-[2026-11-29 21:42:00.489] [upf_app] [start]   └─────────────────────────────────────────────────────────────────────────────┘
-[2026-11-29 21:42:00.489] [upf_app] [start]                                          │
-[2026-11-29 21:42:00.489] [upf_app] [start]                   ┌──────────────────────┘
-[2026-11-29 21:42:00.489] [upf_app] [start]                   ▼
-[2026-11-29 21:42:00.489] [upf_app] [start]   ┌──────────────────────────────┐               ┌──────────────────────────────┐
-[2026-11-29 21:42:00.489] [upf_app] [start]   │ SessionLookupIPProgram       │               │ PdrMatchProgram              │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  [session-lkp  XDP]          │               │  [rule-match   XDP]          │
-[2026-11-29 21:42:00.489] [upf_app] [start]   ├──────────────────────────────┤─ tail-call ──►├──────────────────────────────┤
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  Get SEID + PDR list         │               │  Match PDR (TEID/UE-IP/SDF)  │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  Get rules enabled flags     │               │  Get matched 3GPP rules      │
-[2026-11-29 21:42:00.489] [upf_app] [start]   └──────────────────────────────┘               └──────────────────────────────┘
-[2026-11-29 21:42:00.489] [upf_app] [start]                                                                  │
-[2026-11-29 21:42:00.489] [upf_app] [start]                                          ┌───────────────────────┘
-[2026-11-29 21:42:00.489] [upf_app] [start]                                          ▼
-[2026-11-29 21:42:00.489] [upf_app] [start]   ┌─────────────────────────────────────────────────────────────────────────────┐
-[2026-11-29 21:42:00.489] [upf_app] [start]   │ FARProgram                                               [rule-apply   XDP] │
-[2026-11-29 21:42:00.489] [upf_app] [start]   ├─────────────────────────────────────────────────────────────────────────────┤
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  FAR action (FORW / BUFF / DROP)                                            │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  GTP-U outer header creation    ◄──── [upf_interface_map]                   │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  L2 rewrite (ARP resolution)    ◄──── [arp_table_map]                       │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  Redirect to N3/N6              ◄──── [redirect_interfaces_map]             │
-[2026-11-29 21:42:00.489] [upf_app] [start]   └─────────────────────────────────────────────────────────────────────────────┘
-[2026-11-29 21:42:00.489] [upf_app] [start]   [QER enabled]                          │
-[2026-11-29 21:42:00.489] [upf_app] [start]                   ┌──────────────────────┘
-[2026-11-29 21:42:00.489] [upf_app] [start]                   ▼
-[2026-11-29 21:42:00.489] [upf_app] [start]   ┌──────────────────────────────┐
-[2026-11-29 21:42:00.489] [upf_app] [start]   │ QERProgram                   │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  [rule-apply   XDP]          │
-[2026-11-29 21:42:00.489] [upf_app] [start]   ├──────────────────────────────┤
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  Gate check (UL/DL open)     │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  QFI flow classification     │
-[2026-11-29 21:42:00.489] [upf_app] [start]   └──────────────────────────────┘
-[2026-11-29 21:42:00.489] [upf_app] [start]               [QER-TC: TC egress, downlink only] │
-[2026-11-29 21:42:00.489] [upf_app] [start]                   └──────────────────────┐
-[2026-11-29 21:42:00.489] [upf_app] [start]                                          ▼
-[2026-11-29 21:42:00.489] [upf_app] [start]   ┌─────────────────────────────────────────────────────────────────────────────┐
-[2026-11-29 21:42:00.489] [upf_app] [start]   │ QERTCProgram                                             [qos-enforce   TC] │
-[2026-11-29 21:42:00.489] [upf_app] [start]   ├─────────────────────────────────────────────────────────────────────────────┤
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  HTB: per-session MBR/GBR per QFI                                           │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  TC classifier redirect         ◄──── [egress_ifindex_map]                  │
-[2026-11-29 21:42:00.489] [upf_app] [start]   │  ● XDP_REDIRECT → N3 (GTP-U encap) → gNB                                    │
-[2026-11-29 21:42:00.489] [upf_app] [start]   └─────────────────────────────────────────────────────────────────────────────┘
-[2026-11-29 21:42:00.489] [upf_app] [start] 
-[2026-11-29 21:42:00.489] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
-[2026-11-29 21:42:00.489] [upf_app] [start] │                    eBPF/XDP RUNTIME CONFIGURATION                           │
-[2026-11-29 21:42:00.489] [upf_app] [start] ├──────────────────────────────────────┬──────────────────────────────────────┤
-[2026-11-29 21:42:00.489] [upf_app] [start] │ Component                            │ Status                               │
-[2026-11-29 21:42:00.489] [upf_app] [start] ├──────────────────────────────────────┼──────────────────────────────────────┤
-[2026-11-29 21:42:00.489] [upf_app] [start] │ N3 XDP Mode                          │ Native (Hardware)                    │
-[2026-11-29 21:42:00.489] [upf_app] [start] │ N6 XDP Mode                          │ Native (Hardware)                    │
-[2026-11-29 21:42:00.489] [upf_app] [start] │ QoS Enforcement (TC-BPF)             │ ✓ Enabled                            │
-[2026-11-29 21:42:00.489] [upf_app] [start] │ Total BPF Maps Loaded                │ 61                                   │
-[2026-11-29 21:42:00.489] [upf_app] [start] ├──────────────────────────────────────┼──────────────────────────────────────┤
-[2026-11-29 21:42:00.489] [upf_app] [start] │ Expected Throughput                  │ ~10+ Gbps (Native XDP)               │
-[2026-11-29 21:42:00.489] [upf_app] [start] │ Hardware Acceleration                │ ✓ Enabled (Native XDP)               │
-[2026-11-29 21:42:00.489] [upf_app] [start] └──────────────────────────────────────┴──────────────────────────────────────┘
-[2026-11-29 21:42:00.489] [upf_app] [start] 
-[2026-11-29 21:42:05.489] [upf_app] [start] ==============================================================================
-[2026-11-29 21:42:05.489] [upf_app] [start]                    UPF DATA-PATH INITIALIZATION COMPLETE - READY
-[2026-11-29 21:42:05.489] [upf_app] [start]          Waiting for PFCP Session Establishment requests on N4...
-[2026-11-29 21:42:05.489] [upf_app] [start] ==============================================================================
-[2026-11-29 21:42:05.489] [upf_app] [start]
+[2026-12-03 20:14:33.629] [upf_app] [start] ==============================================================================
+[2026-12-03 20:14:33.629] [upf_app] [start]                      5G User Plane Function (UPF)
+[2026-12-03 20:14:33.629] [upf_app] [start]                         OpenAirInterface
+[2026-12-03 20:14:33.629] [upf_app] [start]                       3GPP Rel-17 Compliant
+[2026-12-03 20:14:33.629] [upf_app] [start] ==============================================================================
+[2026-12-03 20:14:33.629] [upf_app] [start] 
+[2026-12-03 20:14:33.629] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
+[2026-12-03 20:14:33.629] [upf_app] [start] │                           VERSION INFORMATION                               │
+[2026-12-03 20:14:33.629] [upf_app] [start] ├──────────────────────────────┬──────────────────────────────────────────────┤
+[2026-12-03 20:14:33.629] [upf_app] [start] │ Git Branch                   │ develop                                      │
+[2026-12-03 20:14:33.629] [upf_app] [start] │ Git Commit Hash              │ 617264e                                      │
+[2026-12-03 20:14:33.629] [upf_app] [start] │ Git Commit Date              │ Tue Dec 1 10:57:40 2026 +0100                │
+[2026-12-03 20:14:33.629] [upf_app] [start] │ Build Time                   │ 2026-12-03 19:50:09                          │
+[2026-12-03 20:14:33.629] [upf_app] [start] │ 3GPP Release                 │ Rel-17                                       │
+[2026-12-03 20:14:33.629] [upf_app] [start] ├──────────────────────────────┼──────────────────────────────────────────────┤
+[2026-12-03 20:14:33.629] [upf_app] [start] │ Kernel Version               │ 6.8.0-151-generic                            │
+[2026-12-03 20:14:33.629] [upf_app] [start] │ libbpf Version               │ 1.5                                          │
+[2026-12-03 20:14:33.629] [upf_app] [start] │ Compiler                     │ GCC 13.3.0                                   │
+[2026-12-03 20:14:33.629] [upf_app] [start] │ Architecture                 │ x86_64                                       │
+[2026-12-03 20:14:33.629] [upf_app] [start] │ System Uptime                │ 0d 0h 10m                                    │
+[2026-12-03 20:14:33.629] [upf_app] [start] │ UPF Process Uptime           │ 0d 0h 0m                                     │
+[2026-12-03 20:14:33.629] [upf_app] [start] ├──────────────────────────────┼──────────────────────────────────────────────┤
+[2026-12-03 20:14:33.629] [upf_app] [start] │ Bug Reports                  │ openaircn-user@lists.eurecom.fr              │
+[2026-12-03 20:14:33.629] [upf_app] [start] └──────────────────────────────┴──────────────────────────────────────────────┘
+[2026-12-03 20:14:33.629] [upf_app] [start] 
+[2026-12-03 20:14:33.629] [upf_app] [start] Options parsed
+[2026-12-03 20:14:33.629] [config ] [info] Reading NF configuration from config.yaml
+[2026-12-03 20:14:33.633] [config ] [debug] Validating configuration of log_level
+[2026-12-03 20:14:33.635] [config ] [info] Validating UPF datapath configuration...
+[2026-12-03 20:14:33.635] [config ] [info] Estimated BPF map memory usage: 0 MB
+[2026-12-03 20:14:33.635] [config ] [info] UPF configuration validation successful
+[2026-12-03 20:14:33.636] [config ] [info] Datapath configuration transferred: max_pdu_sessions=100, max_upf_interfaces=4, max_arp_entries=256, n3_rx_threads=1, dl_rx_queues=1, qos_burst_ms=400, qos_shape_ms=0, qos_shape_ul_ms=0
+[2026-12-03 20:14:33.636] [config ] [info] ==== OPENAIRINTERFACE upf vBranch: develop Abrev. Hash: 617264e Date: Tue Dec 1 10:57:40 2026 +0100 ====
+[2026-12-03 20:14:33.636] [config ] [info] Basic Configuration:
+[2026-12-03 20:14:33.636] [config ] [info]   - log_level..................................: info
+[2026-12-03 20:14:33.636] [config ] [info]   - register_nf................................: No
+[2026-12-03 20:14:33.636] [config ] [info]   - http_version...............................: 2
+[2026-12-03 20:14:33.636] [config ] [info]   TLS:
+[2026-12-03 20:14:33.636] [config ] [info]     - Enable TLS.................................: No
+[2026-12-03 20:14:33.636] [config ] [info]   - HTTP Request Timeout.......................: 3000 (ms)
+[2026-12-03 20:14:33.636] [config ] [info] UPF Configuration:
+[2026-12-03 20:14:33.636] [config ] [info]   - host.......................................: 192.168.14.151
+[2026-12-03 20:14:33.636] [config ] [info]   - SBI
+[2026-12-03 20:14:33.636] [config ] [info]     + URL......................................: 192.168.14.151:8080
+[2026-12-03 20:14:33.636] [config ] [info]     + API Version..............................: v1
+[2026-12-03 20:14:33.636] [config ] [info]     + IPv4 Address ............................: 192.168.14.151
+[2026-12-03 20:14:33.636] [config ] [info]   - N3:
+[2026-12-03 20:14:33.636] [config ] [info]     + Port.....................................: 2152
+[2026-12-03 20:14:33.636] [config ] [info]     + IPv4 Address ............................: 192.168.13.151
+[2026-12-03 20:14:33.636] [config ] [info]     + MTU......................................: 1500
+[2026-12-03 20:14:33.636] [config ] [info]     + Interface name: .........................: ens20
+[2026-12-03 20:14:33.636] [config ] [info]     + Network Instance.........................: internet
+[2026-12-03 20:14:33.636] [config ] [info]   - N4:
+[2026-12-03 20:14:33.636] [config ] [info]     + Port.....................................: 8805
+[2026-12-03 20:14:33.636] [config ] [info]     + IPv4 Address ............................: 192.168.14.151
+[2026-12-03 20:14:33.636] [config ] [info]     + MTU......................................: 1500
+[2026-12-03 20:14:33.636] [config ] [info]     + Interface name: .........................: ens21
+[2026-12-03 20:14:33.636] [config ] [info]   - N6:
+[2026-12-03 20:14:33.636] [config ] [info]     + Port.....................................: 2152
+[2026-12-03 20:14:33.636] [config ] [info]     + IPv4 Address ............................: 192.168.16.151
+[2026-12-03 20:14:33.636] [config ] [info]     + MTU......................................: 1500
+[2026-12-03 20:14:33.636] [config ] [info]     + Interface name: .........................: ens22
+[2026-12-03 20:14:33.636] [config ] [info]     + Network Instance.........................: internet
+[2026-12-03 20:14:33.636] [config ] [info]   - Instance ID................................: 0
+[2026-12-03 20:14:33.636] [config ] [info]   - Remote N6 Gateway..........................: 192.168.16.152
+[2026-12-03 20:14:33.636] [config ] [info]   - Support Features:
+[2026-12-03 20:14:33.636] [config ] [info]     + Enable BPF Datapath......................: Yes
+[2026-12-03 20:14:33.636] [config ] [info]     + Enable QoS Enforcement  (QER)............: Yes
+[2026-12-03 20:14:33.636] [config ] [info]     + Enable Usage Reporting  (URR)............: No
+[2026-12-03 20:14:33.636] [config ] [info]     + Enable Buffering Action (BAR)............: No
+[2026-12-03 20:14:33.636] [config ] [info]     + Enable Multi Access     (MAR)............: No
+[2026-12-03 20:14:33.636] [config ] [info]     + Enable SNAT..............................: No
+[2026-12-03 20:14:33.636] [config ] [info]     + Enable Framed Routing....................: No
+[2026-12-03 20:14:33.636] [config ] [info]     + Enable Ethernet PDU Sessions.............: No
+[2026-12-03 20:14:33.636] [config ] [info]   + upf_info:
+[2026-12-03 20:14:33.636] [config ] [info]     - snssai_upf_info_item:
+[2026-12-03 20:14:33.636] [config ] [info]       + snssai:
+[2026-12-03 20:14:33.636] [config ] [info]         - sst..................................: 1
+[2026-12-03 20:14:33.636] [config ] [info]         - sd...................................: FFFFFF
+[2026-12-03 20:14:33.636] [config ] [info]       + dnns:
+[2026-12-03 20:14:33.636] [config ] [info]         - dnn..................................: internet
+[2026-12-03 20:14:33.636] [config ] [info] Peer NF Configuration:
+[2026-12-03 20:14:33.636] [config ] [info]   NRF:
+[2026-12-03 20:14:33.636] [config ] [info]     - host.....................................: 192.168.14.111
+[2026-12-03 20:14:33.636] [config ] [info]     - SBI
+[2026-12-03 20:14:33.636] [config ] [info]       + URL....................................: 192.168.14.111:8080
+[2026-12-03 20:14:33.636] [config ] [info]       + API Version............................: v1
+[2026-12-03 20:14:33.636] [config ] [info]   SMF:
+[2026-12-03 20:14:33.636] [config ] [info]     - host.....................................: 192.168.14.111
+[2026-12-03 20:14:33.636] [config ] [info]     - SBI
+[2026-12-03 20:14:33.636] [config ] [info]       + URL....................................: 192.168.14.111:8080
+[2026-12-03 20:14:33.636] [config ] [info]       + API Version............................: v1
+[2026-12-03 20:14:33.636] [config ] [info] DNNs:
+[2026-12-03 20:14:33.636] [config ] [info] - DNN:
+[2026-12-03 20:14:33.636] [config ] [info]     + DNN......................................: internet
+[2026-12-03 20:14:33.636] [config ] [info]     + PDU session type.........................: IPV4
+[2026-12-03 20:14:33.636] [config ] [info]     + IPv4 subnet..............................: 10.45.0.0/16
+[2026-12-03 20:14:33.636] [config ] [info]     + DNS Settings:
+[2026-12-03 20:14:33.636] [config ] [info]       - primary_dns_ipv4.......................: 8.8.8.8
+[2026-12-03 20:14:33.636] [config ] [info]       - secondary_dns_ipv4.....................: 1.1.1.1
+[2026-12-03 20:14:33.636] [upf_app] [info] HTTP Client successfully initiated on interface ens21 with timeout 3000 ms, HTTP version 2
+[2026-12-03 20:14:33.636] [common] [start] Starting...
+[2026-12-03 20:14:33.636] [common] [start] Started
+[2026-12-03 20:14:33.636] [asc_cmd] [start] Starting...
+[2026-12-03 20:14:33.636] [common] [info] Starting timer_manager_task
+[2026-12-03 20:14:33.637] [asc_cmd] [start] Started
+[2026-12-03 20:14:33.637] [upf_app] [start] UPF initialization started
+[2026-12-03 20:14:33.638] [pfcp   ] [info] pfcp_l4_stack created listening to 192.168.14.151:8805
+[2026-12-03 20:14:33.638] [udp    ] [info] udp_server on port 8805: 1 receive thread(s), 1 socket(s)
+[2026-12-03 20:14:33.639] [udp    ] [info] udp_server on port 0: 1 receive thread(s), 1 socket(s)
+[2026-12-03 20:14:33.639] [upf_n4 ] [start] Starting...
+[2026-12-03 20:14:33.640] [upf_n4 ] [start] Started
+[2026-12-03 20:14:33.640] [upf_app] [info] GTP interface: ens20
+[2026-12-03 20:14:33.640] [upf_app] [info] Non-GTP interface: ens22
+[2026-12-03 20:14:33.640] [upf_app] [info] Setting up User Plane Component
+[2026-12-03 20:14:33.640] [upf_app] [info] UPF_XDPProgram initialized
+[2026-12-03 20:14:33.640] [upf_app] [info] PDU Session type: IP
+[2026-12-03 20:14:33.640] [upf_app] [info] 
+[2026-12-03 20:14:33.640] [upf_app] [info]  Interface attachment (XDP hook)
+[2026-12-03 20:14:33.640] [upf_app] [info]   ├─ N3EntryProgram:            created  (iface=ens20, dir=UL, XDP)
+[2026-12-03 20:14:33.640] [upf_app] [info]   └─ N6EntryProgram:            created  (iface=ens22, dir=DL, XDP)
+[2026-12-03 20:14:33.640] [upf_app] [info] 
+[2026-12-03 20:14:33.640] [upf_app] [info]  Tail-call pipeline (shared prog_array)
+[2026-12-03 20:14:33.640] [upf_app] [info]   ├─ SessionLookupIPProgram:    created  (session-lkp, XDP, slot=0)
+[2026-12-03 20:14:33.640] [upf_app] [info]   ├─ PdrMatchProgram:           created  (rule-match,  XDP, slot=2)
+[2026-12-03 20:14:33.640] [upf_app] [info]   ├─ FARProgram:                created  (rule-apply,  XDP, slot=3)
+[2026-12-03 20:14:33.640] [upf_app] [info]   └─ QERProgram:                created  (rule-apply,  XDP, slot=4)
+[2026-12-03 20:14:33.640] [upf_app] [info]       └─ QERTCProgram:          created  (qos-enforce, TC,  per-session)
+[2026-12-03 20:14:33.640] [upf_app] [info] 
+[2026-12-03 20:14:33.661] [upf_app] [info] [N6EntryProgram] XDP 'xdp_n6_entry' attached to ens22 (ifindex=6, mode=native (driver mode))
+[2026-12-03 20:14:33.670] [upf_app] [info] 
+[2026-12-03 20:14:33.670] [upf_app] [info]  Interface attachment (XDP hook)
+[2026-12-03 20:14:33.670] [upf_app] [info]   ├─ N3EntryProgram:              loaded ✓  (3 maps, iface=ens20)
+[2026-12-03 20:14:33.670] [upf_app] [info]   └─ N6EntryProgram:              loaded ✓  (3 maps, iface=ens22)
+[2026-12-03 20:14:33.670] [upf_app] [info] 
+[2026-12-03 20:14:33.670] [upf_app] [info]  Tail-call pipeline (shared prog_array)
+[2026-12-03 20:14:33.670] [upf_app] [info]   ├─ SessionLookupIPProgram:      loaded ✓  (5 maps)
+[2026-12-03 20:14:33.670] [upf_app] [info]   ├─ PdrMatchProgram:             loaded ✓  (5 maps)
+[2026-12-03 20:14:33.670] [upf_app] [info]   ├─ FARProgram:                  loaded ✓  (8 maps)
+[2026-12-03 20:14:33.670] [upf_app] [info]   └─ QERProgram:                  loaded ✓  (3 maps)
+[2026-12-03 20:14:33.670] [upf_app] [info]       └─ QERTCProgram:            loaded ✓  (TC-BPF, per-session)
+[2026-12-03 20:14:33.670] [upf_app] [info] 
+[2026-12-03 20:14:33.670] [upf_app] [info] UPF_XDPProgram: all programs loaded
+[2026-12-03 20:14:33.670] [upf_app] [info] UPF_XDPProgram: Maps initialization completed
+[2026-12-03 20:14:33.670] [upf_app] [info] UPF_XDPProgram: attaching IP PDU primary (n3_entry)
+[2026-12-03 20:14:33.678] [upf_app] [info] [N3EntryProgram] XDP 'xdp_n3_entry' attached to ens20 (ifindex=4, mode=native (driver mode))
+[2026-12-03 20:14:33.678] [upf_app] [info] redirect_interfaces_map populated: DOWNLINK[0]=ifindex(ens20)=4  UPLINK[1]=ifindex(ens22)=6
+[2026-12-03 20:14:33.678] [upf_app] [info] UPF_XDPProgram::Setup complete
+[2026-12-03 20:14:33.678] [upf_app] [info] Session Manager initialized
+[2026-12-03 20:14:33.678] [upf_app] [info] 
+[2026-12-03 20:14:33.678] [upf_app] [info]  Data Plane setup complete
+[2026-12-03 20:14:33.678] [upf_app] [info]   ├─ PDU Session Type  :  IP
+[2026-12-03 20:14:33.678] [upf_app] [info]   ├─ QoS Enforcement   :  ✓ on
+[2026-12-03 20:14:33.678] [upf_app] [info]   ├─ URR Reporting     :  ✗ off
+[2026-12-03 20:14:33.678] [upf_app] [info]   ├─ BAR Buffering     :  ✗ off
+[2026-12-03 20:14:33.678] [upf_app] [info]   ├─ MAR Steering      :  ✗ off
+[2026-12-03 20:14:33.678] [upf_app] [info]   ├─ Framed Routing    :  ✗ off
+[2026-12-03 20:14:33.678] [upf_app] [info]   └─ Pipeline slots    :  4
+[2026-12-03 20:14:33.678] [upf_app] [info] 
+[2026-12-03 20:14:33.678] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
+[2026-12-03 20:14:33.678] [upf_app] [start] │                    Data-Path CONFIGURATION SUMMARY                          │
+[2026-12-03 20:14:33.678] [upf_app] [start] └─────────────────────────────────────────────────────────────────────────────┘
+[2026-12-03 20:14:33.678] [upf_app] [start] 
+[2026-12-03 20:14:33.678] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
+[2026-12-03 20:14:33.678] [upf_app] [start] │                      NETWORK INTERFACE CONFIGURATION                        │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├──────────────────┬──────────────────────┬───────────────────┬───────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ 3GPP Ref Point   │ Interface            │ IP Address        │ ifindex       │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├──────────────────┼──────────────────────┼───────────────────┼───────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ N3 (GTP-U)       │ ens20                │ 192.168.13.151    │ 4             │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ N4 (PFCP)        │ ens21                │ 192.168.14.151    │ 5             │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ N6 (Data Network)│ ens22                │ 192.168.16.151    │ 6             │
+[2026-12-03 20:14:33.678] [upf_app] [start] └──────────────────┴──────────────────────┴───────────────────┴───────────────┘
+[2026-12-03 20:14:33.678] [upf_app] [start] 
+[2026-12-03 20:14:33.678] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
+[2026-12-03 20:14:33.678] [upf_app] [start] │                         FEATURE CONFIGURATION                               │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├──────────────────────────────────────┬──────────────────────────────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ Feature                              │ Status                               │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├──────────────────────────────────────┼──────────────────────────────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ eBPF/XDP Data Plane                  │ ✓ Enabled                            │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ QoS Enforcement (TC-BPF)             │ ✓ Enabled                            │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ Framed Routing                       │ ✗ Disabled                           │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ Usage Reporting (URR)                │ ✗ Disabled                           │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ Packet Buffering (BAR)               │ ✗ Disabled                           │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ Multi-Access Steering (MAR)          │ ✗ Disabled                           │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ Ethernet PDU Sessions                │ ✗ Disabled                           │
+[2026-12-03 20:14:33.678] [upf_app] [start] └──────────────────────────────────────┴──────────────────────────────────────┘
+[2026-12-03 20:14:33.678] [upf_app] [start] 
+[2026-12-03 20:14:33.678] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
+[2026-12-03 20:14:33.678] [upf_app] [start] │                       BPF MAP CAPACITY CONFIGURATION                        │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├──────────────────────────────────────┬──────────────────────────────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ Map Name                             │ Max Entries                          │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├──────────────────────────────────────┼──────────────────────────────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ session_by_ue_ip_map                 │ 100                                  │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ session_rules_enabled_map            │ 100                                  │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ pdrs_per_session_map                 │ 8                                    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ rules_match_pdr_map                  │ 800                                  │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ sdf_filters_map                      │ 800                                  │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ upf_interface_map                    │ 4                                    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ redirect_interfaces_map              │ 2                                    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ arp_table_map                        │ 256                                  │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ egress_ifindex                       │ 4                                    │
+[2026-12-03 20:14:33.678] [upf_app] [start] └──────────────────────────────────────┴──────────────────────────────────────┘
+[2026-12-03 20:14:33.678] [upf_app] [start] 
+[2026-12-03 20:14:33.678] [upf_app] [start] ┌──────────────────────────────────────┬────────────┬────────────┬────────────┐
+[2026-12-03 20:14:33.678] [upf_app] [start] │ Program                              │ Dispatch   │ Slot       │ Status     │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├──────────────────────────────────────┴────────────┴────────────┴────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │        PDU Session : IP            N3 = ens20            N6 = ens22         │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├──────────────────────────────────────┬────────────┬────────────┬────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ N3EntryProgram                       │ XDP hook   │ -          │ ✓ loaded   │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ N6EntryProgram                       │ XDP hook   │ -          │ ✓ loaded   │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├─────────────────────────────────────────────────────────────────────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │        Tail-call pipeline  (shared prog_array, XDP driver context)          │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├──────────────────────────────────────┬────────────┬────────────┬────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ SessionLookupIPProgram               │ tail-call  │ 0          │ ✓ loaded   │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ PdrMatchProgram                      │ tail-call  │ 2          │ ✓ loaded   │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ FARProgram                           │ tail-call  │ 3          │ ✓ loaded   │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ QERProgram                           │ tail-call  │ 4          │ ✓ loaded   │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ QERTCProgram                         │ TC hook    │ TC         │ ✓ loaded   │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ URRProgram                           │ tail-call  │ 5          │ — skipped  │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ BARProgram                           │ tail-call  │ 6          │ — skipped  │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ MARProgram                           │ tail-call  │ 7          │ — skipped  │
+[2026-12-03 20:14:33.678] [upf_app] [start] └──────────────────────────────────────┴────────────┴────────────┴────────────┘
+[2026-12-03 20:14:33.678] [upf_app] [start] 
+[2026-12-03 20:14:33.678] [upf_app] [start] ┌───────────────────────────┬────┬────┬────┬────┬────┬────┬────┐
+[2026-12-03 20:14:33.678] [upf_app] [start] │ BPF Map                   │ N3 │ N6 │SLk │PDR │FAR │QER │QTC │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├───────────────────────────┴────┴────┴────┴────┴────┴────┴────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │  shared infrastructure                                       │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├───────────────────────────┬────┬────┬────┬────┬────┬────┬────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ tail_call_progs_map       │ ✓  │ ✓  │ ✓  │    │    │    │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ packet_context_map        │ ✓  │ ✓  │ ✓  │ ✓  │ ✓  │ ✓  │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ mc_stats_map              │ ✓  │ ✓  │ ✓  │ ✓  │ ✓  │ ✓  │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├───────────────────────────┴────┴────┴────┴────┴────┴────┴────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │  session / pipeline                                          │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├───────────────────────────┬────┬────┬────┬────┬────┬────┬────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ session_by_ue_ip_map      │    │    │ ✓  │    │    │    │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ session_rules_enabled_map │    │    │ ✓  │    │    │    │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ pdrs_per_session_map      │    │    │    │ ✓  │    │    │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ sdf_filters_map           │    │    │    │ ✓  │    │    │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ rules_match_pdr_map       │    │    │    │    │ ✓  │ ✓  │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├───────────────────────────┴────┴────┴────┴────┴────┴────┴────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │  interface / ARP                                             │
+[2026-12-03 20:14:33.678] [upf_app] [start] ├───────────────────────────┬────┬────┬────┬────┬────┬────┬────┤
+[2026-12-03 20:14:33.678] [upf_app] [start] │ upf_interface_map         │    │    │    │    │ ✓  │    │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ redirect_interfaces_map   │    │    │    │    │ ✓  │    │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ arp_table_map             │    │    │    │    │ ✓  │    │    │
+[2026-12-03 20:14:33.678] [upf_app] [start] │ egress_ifindex            │    │    │    │    │    │    │ ✓  │
+[2026-12-03 20:14:33.678] [upf_app] [start] └───────────────────────────┴────┴────┴────┴────┴────┴────┴────┘
+[2026-12-03 20:14:33.678] [upf_app] [start] 
+[2026-12-03 20:14:33.678] [upf_app] [start] 
+[2026-12-03 20:14:33.678] [upf_app] [start]                                    OnNewPacket ●
+[2026-12-03 20:14:33.678] [upf_app] [start]                                          │
+[2026-12-03 20:14:33.678] [upf_app] [start]                                          ▼
+[2026-12-03 20:14:33.678] [upf_app] [start]   ┌─────────────────────────────────────────────────────────────────────────────┐
+[2026-12-03 20:14:33.678] [upf_app] [start]   │ N3EntryProgram  (GTP-U → DN)                             [entry-point  XDP] │
+[2026-12-03 20:14:33.678] [upf_app] [start]   │ N6EntryProgram  (DN → GTP-U)                             [entry-point  XDP] │
+[2026-12-03 20:14:33.678] [upf_app] [start]   ├─────────────────────────────────────────────────────────────────────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start]   │  Parse direction (GTP-U / UDP)                                              │
+[2026-12-03 20:14:33.678] [upf_app] [start]   │  Session lookup (TEID / UE-IP)  ◄──── [session_by_ue_ip_map]                │
+[2026-12-03 20:14:33.678] [upf_app] [start]   └─────────────────────────────────────────────────────────────────────────────┘
+[2026-12-03 20:14:33.678] [upf_app] [start]                                          │
+[2026-12-03 20:14:33.678] [upf_app] [start]                   ┌──────────────────────┘
+[2026-12-03 20:14:33.678] [upf_app] [start]                   ▼
+[2026-12-03 20:14:33.678] [upf_app] [start]   ┌──────────────────────────────┐               ┌──────────────────────────────┐
+[2026-12-03 20:14:33.678] [upf_app] [start]   │ SessionLookupIPProgram       │               │ PdrMatchProgram              │
+[2026-12-03 20:14:33.678] [upf_app] [start]   │  [session-lkp  XDP]          │               │  [rule-match   XDP]          │
+[2026-12-03 20:14:33.678] [upf_app] [start]   ├──────────────────────────────┤─ tail-call ──►├──────────────────────────────┤
+[2026-12-03 20:14:33.678] [upf_app] [start]   │  Get SEID + PDR list         │               │  Match PDR (TEID/UE-IP/SDF)  │
+[2026-12-03 20:14:33.678] [upf_app] [start]   │  Get rules enabled flags     │               │  Get matched 3GPP rules      │
+[2026-12-03 20:14:33.678] [upf_app] [start]   └──────────────────────────────┘               └──────────────────────────────┘
+[2026-12-03 20:14:33.679] [upf_app] [start]                                                                  │
+[2026-12-03 20:14:33.679] [upf_app] [start]                                          ┌───────────────────────┘
+[2026-12-03 20:14:33.679] [upf_app] [start]                                          ▼
+[2026-12-03 20:14:33.679] [upf_app] [start]   ┌─────────────────────────────────────────────────────────────────────────────┐
+[2026-12-03 20:14:33.679] [upf_app] [start]   │ FARProgram                                               [rule-apply   XDP] │
+[2026-12-03 20:14:33.679] [upf_app] [start]   ├─────────────────────────────────────────────────────────────────────────────┤
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  FAR action (FORW / BUFF / DROP)                                            │
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  GTP-U outer header creation    ◄──── [upf_interface_map]                   │
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  L2 rewrite (ARP resolution)    ◄──── [arp_table_map]                       │
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  Redirect to N3/N6              ◄──── [redirect_interfaces_map]             │
+[2026-12-03 20:14:33.679] [upf_app] [start]   └─────────────────────────────────────────────────────────────────────────────┘
+[2026-12-03 20:14:33.679] [upf_app] [start]   [QER enabled]                          │
+[2026-12-03 20:14:33.679] [upf_app] [start]                   ┌──────────────────────┘
+[2026-12-03 20:14:33.679] [upf_app] [start]                   ▼
+[2026-12-03 20:14:33.679] [upf_app] [start]   ┌──────────────────────────────┐
+[2026-12-03 20:14:33.679] [upf_app] [start]   │ QERProgram                   │
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  [rule-apply   XDP]          │
+[2026-12-03 20:14:33.679] [upf_app] [start]   ├──────────────────────────────┤
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  Gate check (UL/DL open)     │
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  QFI flow classification     │
+[2026-12-03 20:14:33.679] [upf_app] [start]   └──────────────────────────────┘
+[2026-12-03 20:14:33.679] [upf_app] [start]               [QER-TC: TC egress, downlink only] │
+[2026-12-03 20:14:33.679] [upf_app] [start]                   └──────────────────────┐
+[2026-12-03 20:14:33.679] [upf_app] [start]                                          ▼
+[2026-12-03 20:14:33.679] [upf_app] [start]   ┌─────────────────────────────────────────────────────────────────────────────┐
+[2026-12-03 20:14:33.679] [upf_app] [start]   │ QERTCProgram                                             [qos-enforce   TC] │
+[2026-12-03 20:14:33.679] [upf_app] [start]   ├─────────────────────────────────────────────────────────────────────────────┤
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  HTB: per-session MBR/GBR per QFI                                           │
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  TC classifier redirect         ◄──── [egress_ifindex_map]                  │
+[2026-12-03 20:14:33.679] [upf_app] [start]   │  ● XDP_REDIRECT → N3 (GTP-U encap) → gNB                                    │
+[2026-12-03 20:14:33.679] [upf_app] [start]   └─────────────────────────────────────────────────────────────────────────────┘
+[2026-12-03 20:14:33.679] [upf_app] [start] 
+[2026-12-03 20:14:33.679] [upf_app] [start] ┌─────────────────────────────────────────────────────────────────────────────┐
+[2026-12-03 20:14:33.679] [upf_app] [start] │                    eBPF/XDP RUNTIME CONFIGURATION                           │
+[2026-12-03 20:14:33.679] [upf_app] [start] ├──────────────────────────────────────┬──────────────────────────────────────┤
+[2026-12-03 20:14:33.679] [upf_app] [start] │ Component                            │ Status                               │
+[2026-12-03 20:14:33.679] [upf_app] [start] ├──────────────────────────────────────┼──────────────────────────────────────┤
+[2026-12-03 20:14:33.679] [upf_app] [start] │ N3 XDP Mode                          │ Native (Hardware)                    │
+[2026-12-03 20:14:33.679] [upf_app] [start] │ N6 XDP Mode                          │ Native (Hardware)                    │
+[2026-12-03 20:14:33.679] [upf_app] [start] │ QoS Enforcement (TC-BPF)             │ ✓ Enabled                            │
+[2026-12-03 20:14:33.679] [upf_app] [start] │ Total BPF Maps Loaded                │ 61                                   │
+[2026-12-03 20:14:33.679] [upf_app] [start] ├──────────────────────────────────────┼──────────────────────────────────────┤
+[2026-12-03 20:14:33.679] [upf_app] [start] │ Expected Throughput                  │ ~10+ Gbps (Native XDP)               │
+[2026-12-03 20:14:33.679] [upf_app] [start] │ Hardware Acceleration                │ ✓ Enabled (Native XDP)               │
+[2026-12-03 20:14:33.679] [upf_app] [start] └──────────────────────────────────────┴──────────────────────────────────────┘
+[2026-12-03 20:14:33.679] [upf_app] [start] 
+[2026-12-03 20:14:38.679] [upf_app] [start] ==============================================================================
+[2026-12-03 20:14:38.679] [upf_app] [start]                    UPF DATA-PATH INITIALIZATION COMPLETE - READY
+[2026-12-03 20:14:38.679] [upf_app] [start]          Waiting for PFCP Session Establishment requests on N4...
+[2026-12-03 20:14:38.679] [upf_app] [start] ==============================================================================
+[2026-12-03 20:14:38.679] [upf_app] [start]
 ```
 The link status of the network interfaces N3(ens20) and N6(ens22) is as follows.
 ```
 # ip link show
 ...
-4: ens20: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 xdp qdisc htb state UP mode DEFAULT group default qlen 1000
+4: ens20: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 xdp qdisc fq_codel state UP mode DEFAULT group default qlen 1000
     link/ether bc:24:11:df:d0:80 brd ff:ff:ff:ff:ff:ff
-    prog/xdp id 75 name xdp_n3_entry tag 8be35e2925e5a424 jited 
+    prog/xdp id 57 name xdp_n3_entry tag 8be35e2925e5a424 jited 
     altname enp0s20
 ...
 6: ens22: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 xdp qdisc fq_codel state UP mode DEFAULT group default qlen 1000
     link/ether bc:24:11:5b:87:d0 brd ff:ff:ff:ff:ff:ff
-    prog/xdp id 82 name xdp_n6_entry tag a423aca1a22df04c jited 
+    prog/xdp id 64 name xdp_n6_entry tag a423aca1a22df04c jited 
     altname enp0s22
 ...
 ```
@@ -884,6 +885,7 @@ I would like to thank the excellent developers and all the contributors of OAI-C
 
 ## Changelog (summary)
 
+- [2026.12.03] Updated OAI-CN5G-UPF.
 - [2026.11.29] Updated as follows.
   - Updated OAI-CN5G-UPF, OAI-CN5G-COMMON-BUILD and OAI-CN5G-COMMON-SRC.
   - Switched to using `feature-framed-routing` branch of OAI-CN5G-UPF, and removed `23_mod.patch` for framed routing accordingly.
