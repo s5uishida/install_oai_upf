@@ -37,7 +37,6 @@ This briefly describes the steps and configuration to build and install [OAI-CN5
     - [Enable Framed Routing in eBPF/XDP or Simple Switch mode](#fr)
     - [Change to Simple Switch mode](#ss_conf)
     - [Prevent performance degradation in Simple Switch mode](#performance)
-  - [Network settings in Simple Switch mode](#network_settings)
 - [Run OAI-CN5G-UPF on VM-UP](#run)
 - [Setup Data Network Gateway on VM-DN](#setup_dn)
 - [Notes](#notes)
@@ -232,7 +231,19 @@ upf  ./upf_app/kernel/CMakeFiles/qer_tc.dir/tc/qer_tc_kern.c.o
 
 ## Setup OAI-CN5G-UPF on VM-UP
 
-First, down the default gateway interface `ens18` of the VM-UP and set the VM-DN IP address to default GW on the N6 interface`ens22`.
+First, enable IPv4/IPv6 forwarding. Create `99-ip-forward.conf` file in `/etc/sysctl.d` directory as follows.
+```
+# cat << 'EOF' > /etc/sysctl.d/99-ip-forward.conf
+net.ipv4.ip_forward=1
+net.ipv6.conf.all.forwarding=1
+EOF
+```
+Next, apply the changes.
+```
+# sysctl -p /etc/sysctl.d/99-ip-forward.conf
+```
+
+Then, down the default gateway interface `ens18` of the VM-UP and set the VM-DN IP address to default GW on the N6 interface`ens22`.
 ```
 # ip link set dev ens18 down
 # ip route add default via 192.168.16.152 dev ens22
@@ -410,22 +421,6 @@ To prevent performance degradation in Simple Switch mode, reduce log output by c
 ```yaml
 log_level:
   general: warning
-```
-
-<a id="network_settings"></a>
-
-### Network settings in Simple Switch mode
-
-Create `99-ip-forward.conf` file in `/etc/sysctl.d` directory as follows.
-```
-# cat << 'EOF' > /etc/sysctl.d/99-ip-forward.conf
-net.ipv4.ip_forward=1
-net.ipv6.conf.all.forwarding=1
-EOF
-```
-Next, apply the changes.
-```
-# sysctl -p /etc/sysctl.d/99-ip-forward.conf
 ```
 
 <a id="run"></a>
