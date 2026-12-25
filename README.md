@@ -71,7 +71,7 @@ Each VMs are as follows.
 | VM | SW & Role | IP address | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
 | --- | --- | --- | --- | --- | --- | --- |
 | VM-UP | OAI-CN5G-UPF U-Plane | 192.168.0.151/24 | Ubuntu 24.04 | 1 | 6GB | 20GB |
-| VM-DN | Data Network Gateway  | 192.168.0.152/24 | Ubuntu 24.04 | 1 | 1GB | 10GB |
+| VM-DN | Data Network Gateway  | 192.168.0.152/24 | Ubuntu 26.04 | 1 | 1GB | 10GB |
 
 The network interfaces of each VM are as follows.
 | VM | Device | Model | Linux Bridge | IP address | Interface | XDP |
@@ -832,14 +832,19 @@ diff -ur open5gs.orig/src/smf/npcf-handler.c open5gs/src/smf/npcf-handler.c
 
 ## Setup Data Network Gateway on VM-DN
 
-First, uncomment the next line in the `/etc/sysctl.conf` file and reflect it in the OS.
+First, enable IPv4/IPv6 forwarding.
+Create `99-ip-forward.conf` file in `/etc/sysctl.d` directory as follows.
 ```
+# cat << 'EOF' > /etc/sysctl.d/99-ip-forward.conf
 net.ipv4.ip_forward=1
+net.ipv6.conf.all.forwarding=1
+EOF
 ```
+Next, apply the changes.
 ```
-# sysctl -p
+# sysctl -p /etc/sysctl.d/99-ip-forward.conf
 ```
-Next, configure NAPT and routing to N6 IP address of OAI-CN5G-UPF.
+Then, configure NAPT and routing to N6 IP address of OAI-CN5G-UPF.
 ```
 # iptables -t nat -A POSTROUTING -s <DN> -j MASQUERADE
 # ip route add <DN> via 192.168.16.151 dev ens20
@@ -885,6 +890,7 @@ I would like to thank the excellent developers and all the contributors of OAI-C
 
 ## Changelog (summary)
 
+- [2026.12.25] Added IPv4/IPv6 forwarding configuration for Ubuntu 26.04.
 - [2026.12.03] Updated OAI-CN5G-UPF.
 - [2026.11.29] Updated as follows.
   - Updated OAI-CN5G-UPF, OAI-CN5G-COMMON-BUILD and OAI-CN5G-COMMON-SRC.
