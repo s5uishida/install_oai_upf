@@ -416,12 +416,16 @@ log_level:
 
 ### Network settings in Simple Switch mode
 
-Uncomment the next line in `/etc/sysctl.conf` and reflect it in the OS.
+Create `99-ip-forward.conf` file in `/etc/sysctl.d` directory as follows.
 ```
+# cat << 'EOF' > /etc/sysctl.d/99-ip-forward.conf
 net.ipv4.ip_forward=1
+net.ipv6.conf.all.forwarding=1
+EOF
 ```
+Next, apply the changes.
 ```
-# sysctl -p
+# sysctl -p /etc/sysctl.d/99-ip-forward.conf
 ```
 
 <a id="run"></a>
