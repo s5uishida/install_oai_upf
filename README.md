@@ -64,7 +64,7 @@ The built simulation environment is as follows.
 <img src="./images/network-overview.png" title="./images/network-overview.png" width=800px></img>
 
 The eBPF/XDP UPF used is as follows.
-- eBPF/XDP UPF - OAI-CN5G-UPF v2.2.1 (2026.12.21) - https://github.com/openairinterface/oai-cn5g-upf
+- eBPF/XDP UPF - OAI-CN5G-UPF v2.2.2 (2026.12.21) - https://github.com/openairinterface/oai-cn5g-upf
 
 Each VMs are as follows.  
 | VM | SW & Role | IP address | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
