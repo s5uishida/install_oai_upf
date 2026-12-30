@@ -110,9 +110,9 @@ I simply confirmed the operation of the following versions.
   
 | Version | Commit | Date |
 | --- | --- | --- |
-| 2.2.1+ | `ed7ffc9573946b923feaccac9b81ec759fd9b16c` | 2026.12.21 |
-| 2.2.1+ | `617264e3213a8ca1659fd1fb059fad0fb58c1c19` | 2026.12.01 |
-| 2.2.1+ | `974452087bd9878b4c9df43cd08bcaf83f21ae59` | 2026.11.27 |
+| 2.2.2+ | `ed7ffc9573946b923feaccac9b81ec759fd9b16c` | 2026.12.21 |
+| 2.2.2+ | `617264e3213a8ca1659fd1fb059fad0fb58c1c19` | 2026.12.01 |
+| 2.2.2+ | `974452087bd9878b4c9df43cd08bcaf83f21ae59` | 2026.11.27 |
 | 2.2.1+ | `7a028b7bef5a8d7a96e0f4b9d7d2fe6e9db726a0` | 2026.10.07 |
 | 2.2.1+ | `3ceb6942452a985af47e39007ebf82fb601fb9e0` | 2026.10.02 |
 | 2.2.1+ | `4a8d40580b78047f6a2bde8508f7d35354834602` | 2026.09.09 |
